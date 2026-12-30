@@ -1,0 +1,178 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: rgb(227, 233, 228);
+    direction: ltr;
+}
+.navbar {
+   background: linear-gradient(to right, #08660d, #974107);
+  display: flex;
+  align-items: center;
+  
+  padding: 5px 20px; /* صغرنا الارتفاع */
+  height: 37px;      /* حددنا ارتفاع ثابت */
+  margin-bottom: 50px;
+
+}
+
+.logo {
+  color: #fff;
+  font-size: 20px; /* أصغر */
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 18px; /* مسافات أقل */
+}
+
+.nav-links li a {
+  color: #e8f5e9;
+  text-decoration: none;
+  font-size: 12px; /* أصغر */
+  margin-left: 3px;
+}
+.nav-links li a:hover {
+  color: #ffffffb6;
+}
+
+.lang-switch {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.lang-switch button {
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 25px;
+  border: 1px solid white;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.lang-switch button:hover {
+  background: white;
+  color: #000;
+  transform: scale(1.05);
+}
+
+.lang-switch button.active {
+  background: white;
+  color: #000;
+}
+
+
+/* ===== Services Section ===== */
+.services {
+    text-align: center;
+    padding: 50px 20px;
+    direction: ltr;
+}
+
+.services h1 {
+    color: #2e7d32;
+}
+
+.subtitle {
+    color: #555;
+    margin-bottom: 40px;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+    direction: ltr;
+}
+
+.service-box {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.service-box:hover {
+    transform: translateY(-5px);
+}
+
+.service-box h2 {
+    color: #388e3c;
+}
+
+
+/* ===== How It Works ===== */
+.how-it-works {
+    background-color: #e8f5eb;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.steps-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.step {
+    background: white;
+    padding: 20px;
+    width: 220px;
+    border-radius: 10px;
+}
+
+.step span {
+    display: inline-block;
+    background: #2e7d32;
+    color: white;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+/* ===== Why Choose Us ===== */
+.why-us {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.feature {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.icon {
+    width: 200px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.main-title {
+    text-align: center;  
+    color: #2e7d32;
+}

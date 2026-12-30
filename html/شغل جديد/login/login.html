@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة النفايات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #e8ece9;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            display: none;
+        }
+
+        .show { display: block; }
+
+        h2 { text-align: center; color: #1b5e20; margin-bottom: 15px;font-weight: 700; }
+        .text-center { text-align: center; color: #666; font-size: 14px; margin-bottom: 50px; }
+
+        .form-item { margin-bottom: 22px; text-align: right; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; }
+        
+        .input-group { position: relative; }
+        .input-group i { position: absolute; right: 12px; top: 50%;   transform: translateY(-50%); color: #1b5e20; }
+        
+        input {
+            width: 100%;
+            padding: 12px 42px 12px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        input.error-border {
+            border-color: #e74c3c !important;
+            background-color: #fdf2f2;
+        }
+
+        input:focus {
+            border-color: #1b5e20;
+            box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.1);
+        }
+
+        #error-msg {
+            color: #e74c3c;
+            font-size: 13px;
+            text-align: center;
+            margin-bottom: 15px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #1b5e20;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+             margin-top: 10px;
+            
+        }
+        
+        .btn:hover {
+            background-color: #144317;
+        }
+        
+        .options {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .options a {
+            color: #1b5e20;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .toggle-password {
+            font-size: 12px;
+            color: #1b5e20;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 6px;
+            user-select: none;
+        }
+        .links { margin-top: 20px; text-align: center; }
+        .links a { color: #1b5e20; text-decoration: none; display: block; margin-bottom: 10px; cursor: pointer; font-size: 13px; }
+        .signup-link {
+          margin-top: 10px;
+          font-size: 14px;
+          color: #555;
+          text-align: center;
+         }
+
+         .signup-link span {
+          margin-left: 5px;
+          }
+
+         .signup-link a {
+          color: #1b5e20;
+          font-weight: bold;
+           text-decoration: none;
+          transition: 0.3s;
+         }
+
+        .signup-link a:hover {
+         text-decoration: underline;
+         color: #144317;
+         }
+  .login-link {  
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+}
+
+.login-link span {
+    margin-left: 5px;
+}
+
+.login-link a {
+    color: #1b5e20;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+    color: #144317;
+}
+    </style>
+</head>
+<body>
+
+    <div id="login-page" class="box show">
+    <h2>نظام إدارة النفايات</h2>
+    <p class="text-center">سجل دخولك للوصول إلى لوحة التحكم</p>
+
+    <form id="loginForm">
+
+        <div id="error-msg">البريد الإلكتروني أو كلمة المرور غير صحيحة</div>
+
+        <div class="form-item">
+            <label>البريد الإلكتروني</label>
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" required>
+            </div>
+        </div>
+
+        <div class="form-item">
+            <label>كلمة المرور</label>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="userPass" required>
+            </div>
+        </div>
+
+        <button class="btn" type="submit">دخول</button>
+
+         </form>
+
+         <div class="links">
+        <a onclick="change('passwd-page')">استعادة كلمة المرور</a>
+     </div>
+       <div class="signup-link">
+       <span>ليس لديك حساب؟</span>
+       <a onclick="change('signup-page')">إنشاء حساب جديد</a>
+     </div>
+   </div>
+
+        <div id="signup-page" class="box">
+    <h2>إنشاء حساب جديد</h2>
+    <p class="text-center">أدخل بياناتك لإنشاء حساب في النظام</p>
+
+    <form id="signupForm">
+
+        <div id="signup-error" style="display:none; color:#e74c3c; font-size:13px; text-align:center; margin-bottom:15px;">
+            يرجى التأكد من صحة البيانات
+        </div>
+
+        <div class="form-item">
+            <label>الاسم الكامل</label>
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="fullName" required>
+            </div>
+        </div>
+
+        <div class="form-item">
+            <label>البريد الإلكتروني</label>
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="signupEmail" required>
+            </div>
+        </div>
+
+        <div class="form-item">
+            <label>كلمة المرور</label>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="signupPass" required>
+            </div>
+        </div>
+
+        <div class="form-item">
+            <label>تأكيد كلمة المرور</label>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="confirmPass" required>
+            </div>
+        </div>
+
+        <button class="btn" type="submit">تسجيل الحساب</button>
+
+       </form>
+
+        <div class="login-link">
+      <span>لديك حساب بالفعل؟</span>
+      <a onclick="change('login-page')">تسجيل الدخول</a>
+     </div>
+   </div>
+
+    <div id="passwd-page" class="box">
+    <h2>استعادة الحساب</h2>
+    <p class="text-center">أدخل بريدك الإلكتروني لإرسال الرابط</p>
+
+    <form id="resetForm">
+
+        <div id="reset-error" style="display:none; color:#e74c3c; font-size:13px; text-align:center; margin-bottom:15px;">
+            يرجى إدخال بريد إلكتروني صحيح
+        </div>
+
+        <div class="form-item">
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="resetEmail" required>
+            </div>
+        </div>
+
+        <button class="btn" type="submit">إرسال الرابط</button>
+
+       </form>
+
+       <div class="links">
+        <a onclick="change('login-page')">رجوع</a>
+      </div>
+    </div>
+    <div id="sent-page" class="box">
+    <h2>تم الإرسال بنجاح ✅</h2>
+    <p class="text-center">
+        تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.<br>
+        يرجى فحص صندوق الوارد أو البريد غير الهام.
+    </p>
+
+    <button class="btn" onclick="change('reset-link-page')">
+    فتح الرابط
+    </button>
+        
+    
+    </div>
+    <div id="reset-link-page" class="box">
+    <h2>إدخال رابط إعادة التعيين</h2>
+    <p class="text-center">
+        قم بلصق الرابط الذي تم إرساله إلى بريدك الإلكتروني
+    </p>
+
+    <div class="form-item">
+        <label>رابط إعادة التعيين</label>
+        <div class="input-group">
+            <i class="fas fa-link"></i>
+            <input type="text" id="resetLink" placeholder="الصق الرابط هنا">
+        </div>
+    </div>
+
+    <button class="btn" onclick="verifyLink()">تأكيد الرابط</button>
+
+    <div class="links">
+        <a onclick="change('login-page')">العودة لتسجيل الدخول</a>
+    </div>
+    </div>
+
+<div id="new-password-page" class="box">
+    <h2>تغيير كلمة المرور</h2>
+
+    <div class="form-item">
+        <label>كلمة المرور الجديدة</label>
+        <input type="password" id="newPass">
+    </div>
+
+    <div class="form-item">
+        <label>تأكيد كلمة المرور</label>
+        <input type="password" id="confirmNewPass">
+    </div>
+
+    <button class="btn" onclick="updatePassword()">تحديث كلمة المرور</button>
+</div>
+
+
+    <script>
+        function change(id) {
+            document.getElementById('login-page').style.display = 'none';
+            document.getElementById('signup-page').style.display = 'none';
+            document.getElementById('passwd-page').style.display = 'none';
+            document.getElementById('sent-page').style.display='none';
+            document.getElementById('reset-link-page').style.display = 'none';
+            document.getElementById(id).style.display = 'block';
+        }
+          function handleToggle() {
+            var passField = document.getElementById("userPass");
+            if (passField.type === "password") {
+                passField.type = "text";
+            } else {
+                passField.type = "password";
+            }
+        }
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var emailField = document.getElementById('email');
+    var passField = document.getElementById('userPass');
+    var errorDisplay = document.getElementById('error-msg');
+
+    const savedUser = JSON.parse(localStorage.getItem("user"));
+
+    if (!savedUser || 
+        emailField.value !== savedUser.email || 
+        passField.value !== savedUser.password) {
+
+        errorDisplay.style.display = 'block';
+        emailField.classList.add('error-border');
+        passField.classList.add('error-border');
+
+    } else {
+        errorDisplay.style.display = 'none';
+
+
+      
+        // 🔥 تحويل للداش بورد
+        
+        localStorage.setItem("loggedIn", "true");
+        alert('تم تسجيل الدخول بنجاح');
+
+setTimeout(() => {
+    window.location.href = "index.html";
+}, 1500);
+    }
+});
+
+        // مسح التنبيه الأحمر عند البدء في الكتابة من جديد
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', () => {
+                document.getElementById('error-msg').style.display = 'none';
+                input.classList.remove('error-border');
+            });
+        }); 
+
+       function verifyLink() {
+    var link = document.getElementById("resetLink").value;
+
+    if (link.trim() === "") {
+        alert("يرجى إدخال الرابط أولاً");
+        return;
+    }
+
+    if (link.includes("reset-token-123")) {
+        alert("الرابط صحيح ✅");
+
+        // 🔥 روح لصفحة تغيير الباسورد
+        change('new-password-page');
+    } else {
+        alert("الرابط غير صحيح ❌");
+    }
+}
+        
+        
+      document.getElementById('signupForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var name = document.getElementById('fullName');
+    var email = document.getElementById('signupEmail');
+    var pass = document.getElementById('signupPass');
+    var confirm = document.getElementById('confirmPass');
+    var errorBox = document.getElementById('signup-error');
+
+    if (
+        name.value.trim() === "" ||
+        email.value.trim() === "" ||
+        pass.value.trim() === "" ||
+        confirm.value.trim() === ""
+    ) {
+        errorBox.style.display = "block";
+        return;
+    }
+
+    if (pass.value.length < 6) {
+        alert("كلمة المرور يجب أن تكون 6 أحرف على الأقل");
+        return;
+    }
+
+    if (pass.value !== confirm.value) {
+        alert("كلمتا المرور غير متطابقتين");
+        return;
+    }
+
+    // 🔥 تخزين المستخدمين بشكل صحيح
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    const newUser = {
+        name: name.value,
+        email: email.value,
+        password: pass.value,
+        time: new Date().toLocaleString()
+    };
+
+    users.push(newUser);
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("تم إنشاء الحساب بنجاح ✅");
+    change('login-page');
+
+});
+
+     document.getElementById('resetForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var email = document.getElementById('resetEmail');
+    var errorBox = document.getElementById('reset-error');
+
+    if (email.value.trim() === "" || !email.value.includes("@")) {
+        errorBox.style.display = "block";
+        email.classList.add("error-border");
+        return;
+    }
+
+    errorBox.style.display = "none";
+    email.classList.remove("error-border");
+
+    // محاكاة إرسال
+    alert("تم إرسال الرابط إلى بريدك الإلكتروني ✅");
+
+    change('sent-page');
+});
+
+
+function updatePassword() {
+    var newPass = document.getElementById("newPass").value;
+    var confirm = document.getElementById("confirmNewPass").value;
+
+    if (newPass.length < 6) {
+        alert("كلمة المرور لازم تكون 6 أحرف على الأقل");
+        return;
+    }
+
+    if (newPass !== confirm) {
+        alert("كلمتا المرور غير متطابقتين");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // 🔥 هنا بنحدث أول مستخدم (مؤقت)
+    users[0].password = newPass;
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("تم تغيير كلمة المرور بنجاح ✅");
+
+    change('login-page');
+}
+
+  
+
+    </script>
+</body>
+</html>

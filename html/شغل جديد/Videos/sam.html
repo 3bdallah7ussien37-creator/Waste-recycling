@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>منصة إعادة تدوير النفايات</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: ltr;
+            background-color: rgb(227, 233, 228);
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+            align-items: center;
+        }
+        
+.navbar {
+   background: linear-gradient(to right, #21663f, #974107);
+  display: flex;
+  align-items: center;
+  
+  padding: 5px 20px; /* صغرنا الارتفاع */
+  height: 37px;      /* حددنا ارتفاع ثابت */
+  margin-bottom: 0px;
+
+}
+
+.logo {
+  color: #fff;
+  font-size: 20px; /* أصغر */
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 18px; /* مسافات أقل */
+}
+
+.nav-links li a {
+  color: #e8f5e9;
+  text-decoration: none;
+  font-size: 12px; /* أصغر */
+  margin-left: 3px;
+}
+.nav-links li a:hover {
+  color: #ffffffb6;
+}
+
+
+
+        header {
+            background-color: #1d5837;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        section {
+            padding: 20px;
+            
+        }
+
+        .videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            
+        }
+
+        .video-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+            direction: ltr;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            }
+        .video-box.hover{
+             transform: scale(1.1);
+              transition: 2s;
+            }
+        video {
+            width: 100%;
+            border-radius: 10px;
+             justify-content: center;
+            align-items: center;
+             
+        }
+
+        footer {
+            background-color:#1d5837;
+            color : white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+        .play {
+            direction: ltr;
+            margin-bottom: 100px;
+        }
+        .lang-switch {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.lang-switch button {
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid white;
+  background: transparent;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.lang-switch button:hover {
+  background: white;
+  color: #1d5837;
+}
+
+.lang-switch button.active {
+  background: white;
+  color: #1d5837;
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+  <nav class="navbar">
+    <div class="logo">
+    <span>♻</span>   BinWay
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="../index.html" data-key="home">Home</a></li>
+      <li><a href="../About us/About US.html" data-key="about">About Us</a></li>
+      <li><a href="../service/Service/Services.html" data-key="services">Services</a></li>
+      <li><a href="../order/order.html" data-key="order">Order</a></li>
+      <li><a href="../Track Shipments/track.html" data-key="track">Track Shipment</a></li>
+      <li><a href="../Videos/sam.html" data-key="videos">Videos</a></li>
+      <li><a href="../Report/Reportبلاغ .html" data-key="report">Report</a></li>
+      <li><a href="../factories/Factories.html" data-key="factories">factories</a></li>
+      <li><a href="../login/login.html" data-key="login">Login</a></li>
+    </ul> 
+      <div class="lang-switch">
+  <button onclick="setLang('en')">EN</button>
+  <button onclick="setLang('ar')">AR</button>
+</div>
+  </nav>
+  
+<header>
+    <h1 data-key="title"> Videos </h1>
+    <p data-key="subtitle">Together for a cleaner environment and a better future </p>
+</header>
+
+<section>
+    <h2 class="play">We seek customer trust. </h2>
+
+    <div class="videos">
+
+        <div class="video-box">
+            <h3 data-key="v1t"> Who are we</h3> 
+            <p data-key="v1p"> Company introduction and our experience in waste management. </p>
+            <video controls> 
+                <source src="videos/من نحن.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="video-box">
+            <h3 data-key="v2t">Our services</h3>
+            <p data-key="v2p">Integrated solutions for collecting, transporting, and managing waste.</p>
+            <video controls>
+                <source src="videos/خدماتنا.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="video-box">
+            <h3 data-key="v3t">How it work</h3>
+            <p data-key="v3p">How we deal with the customer step by step.</p>
+            <video controls>
+                <source src="videos/كيف نعمل.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="video-box">
+            <h3 data-key="v4t"> Safety and commitment</h3> 
+            <p data-key="v4p"> Full commitment to laws and safety standards. </p>
+            <video controls> 
+                <source src="videos/الامان و اللتزام.mp4" type="video/mp4">
+            </video>
+        </div>
+        
+        <div  class="video-box"  >
+            <h3 data-key="v5t"> Why choose us ?</h3>
+            <p data-key="v5p">Trust, commitment, and ease of dealing.</p>
+            <video controls >
+                <source src="videos/لماذا تختارنا.mp4" type="video/mp4">
+                
+            </video>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p data-key="footer">Waste recycling platform © 2026 </p>
+</footer>
+
+<script>
+   
+function setLang(lang) {
+  document.querySelectorAll("[data-key]").forEach(el => {
+    let key = el.getAttribute("data-key");
+    if (translations[lang][key]) {
+      el.innerText = translations[lang][key];
+    }
+  });
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+}
+
+const translations = {
+en: {
+title: "Videos",
+subtitle: "Together for a cleaner environment and a better future",
+trust: "We seek customer trust.",
+
+v1t: "Who are we",
+v1p: "Company introduction and our experience in waste management.",
+
+v2t: "Our services",
+v2p: "Integrated solutions for collecting, transporting, and managing waste.",
+
+v3t: "How it works",
+v3p: "How we deal with the customer step by step.",
+
+v4t: "Safety and commitment",
+v4p: "Full commitment to laws and safety standards.",
+
+v5t: "Why choose us?",
+v5p: "Trust, commitment, and ease of dealing.",
+trust: "We seek customer trust.",
+footer: "Waste Recycling Platform © 2026",
+home: "Home",
+about: "About Us",
+services: "Services",
+order: "Order",
+track: "Track Shipment",
+videos: "Videos",
+report: "Report",
+factories: "Factories",
+login: "Login",
+},
+
+ar: {
+title: "الفيديوهات",
+subtitle: "معًا من أجل بيئة أنظف ومستقبل أفضل",
+trust: "نسعى لكسب ثقة العملاء",
+
+v1t: "من نحن",
+v1p: "تعريف بالشركة وخبرتنا في إدارة النفايات",
+
+v2t: "خدماتنا",
+v2p: "حلول متكاملة لجمع ونقل وإدارة النفايات",
+
+v3t: "كيف نعمل",
+v3p: "طريقة تعاملنا مع العميل خطوة بخطوة",
+
+v4t: "الأمان والالتزام",
+v4p: "الالتزام الكامل بالقوانين ومعايير السلامة",
+
+v5t: "لماذا تختارنا؟",
+v5p: "الثقة والالتزام وسهولة التعامل",
+trust: "نسعى لكسب ثقة العملاء",
+footer: "منصة ادارة النفايات © 2026",
+home: "الرئيسية",
+about: "من نحن",
+services: "الخدمات",
+order: "الطلبات",
+track: "تتبع الشحنات",
+videos: "الفيديوهات",
+report: "بلاغ",
+factories: "المصانع",
+login: "تسجيل الدخول",
+}
+};
+
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طلب جديد - مطور</title>
+<style>
+:root { --primary-color: #2d5a27; --bg-color: #f0f2f5; }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.container { background: #fff; padding: 40px; width: 100%; max-width: 600px; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); }
+h2 { text-align: center; color: var(--primary-color); margin-bottom: 30px; }
+.field { margin-bottom: 18px; position: relative; }
+label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; transition: border-color 0.3s; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-color); }
+.row { display: flex; gap: 12px; }
+.btn { background: var(--primary-color); color: #fff; padding: 12px; border: none; border-radius: 8px; width: 100%; font-size: 1rem; font-weight: bold; cursor: pointer; transition: background 0.3s; }
+.btn:hover { background: #1e3d1a; }
+.error-text { color: red; font-size: 0.85rem; margin-top: 5px; min-height: 18px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>تقديم طلب جديد</h2>
+<form id="orderForm" method="POST" novalidate> <!-- novalidate يمنع الرسائل الإنجليزية -->
+
+    <div class="field">
+        <label for="name">الاسم الكامل:</label>
+        <input type="text" id="name" name="name" placeholder="أدخل اسمك">
+        <div class="error-text" id="nameError"></div>
+    </div>
+
+    <div class="field">
+        <label for="phone">رقم التليفون:</label>
+        <input type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx">
+        <div class="error-text" id="phoneError"></div>
+    </div>
+
+    <div class="field">
+        <label for="wasteType">نوع النفايات:</label>
+        <select id="wasteType" name="wasteType">
+            <option value="">اختر نوع النفايات</option>
+            <option value="عضوي">عضوي</option>
+            <option value="كهربائي">كهربائي</option>
+            <option value="بلاستيك">بلاستيك</option>
+            <option value="زجاج">زجاج</option>
+            <option value="آخر">آخر</option>
+        </select>
+        <div class="error-text" id="wasteError"></div>
+    </div>
+
+    <div class="field">
+        <label>الكمية المطلوبة:</label>
+        <div class="row">
+            <input type="number" id="qty" name="qty" min="1" placeholder="العدد">
+            <select id="unit" name="unit" style="width: 40%;">
+                <option value="">اختر الوحدة</option>
+                <option value="كيلو">كيلو</option>
+                <option value="كيس">كيس</option>
+                <option value="قطعة">قطعة</option>
+            </select>
+        </div>
+        <div class="error-text" id="qtyError"></div>
+    </div>
+
+    <div class="field">
+        <label>موعد التسليم المفضل:</label>
+        <div class="row">
+            <input type="date" id="delivery_date" name="delivery_date">
+            <input type="time" id="delivery_time" name="delivery_time">
+        </div>
+    </div>
+
+    <div class="field">
+        <label for="address">العنوان بالتفصيل:</label>
+        <textarea id="address" name="address" rows="2"></textarea>
+        <div class="error-text" id="addressError"></div>
+    </div>
+
+    <div class="field">
+        <label for="notes">ملاحظات:</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="اكتب أي ملاحظات هنا..."></textarea>
+    </div>
+
+    <button type="submit" class="btn">إرسال الطلب الآن</button>
+</form>
+</div>
+
+<script>
+const form = document.getElementById("orderForm");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault(); // منع الإرسال الافتراضي
+
+    // مسح كل الرسائل
+    document.querySelectorAll(".error-text").forEach(el => el.textContent = "");
+
+    let valid = true;
+
+    // الاسم
+    const name = document.getElementById("name");
+    if(name.value.trim().length < 3){
+        document.getElementById("nameError").textContent = "⚠️ الرجاء إدخال الاسم كامل (3 أحرف على الأقل)";
+        name.focus();
+        valid = false;
+        return;
+    }
+
+    // الهاتف
+    const phone = document.getElementById("phone");
+    if(!/^(01)[0-9]{9}$/.test(phone.value.trim())){
+        document.getElementById("phoneError").textContent = "⚠️ الرجاء إدخال رقم تليفون صحيح (11 رقم)";
+        phone.focus();
+        valid = false;
+        return;
+    }
+
+    // نوع النفايات
+    const waste = document.getElementById("wasteType");
+    if(waste.value === ""){
+        document.getElementById("wasteError").textContent = "⚠️ الرجاء اختيار نوع النفايات";
+        waste.focus();
+        valid = false;
+        return;
+    }
+
+    // الكمية
+    const qty = document.getElementById("qty");
+    if(qty.value === "" || parseInt(qty.value) < 1){
+        document.getElementById("qtyError").textContent = "⚠️ الرجاء إدخال الكمية المطلوبة بشكل صحيح";
+        qty.focus();
+        valid = false;
+        return;
+    }
+
+    // الوحدة
+    const unit = document.getElementById("unit");
+    if(unit.value === ""){
+        document.getElementById("qtyError").textContent = "⚠️ الرجاء اختيار وحدة القياس";
+        unit.focus();
+        valid = false;
+        return;
+    }
+
+    // العنوان
+    const address = document.getElementById("address");
+    if(address.value.trim() === ""){
+        document.getElementById("addressError").textContent = "⚠️ الرجاء إدخال العنوان بالتفصيل";
+        address.focus();
+        valid = false;
+        return;
+    }
+if(valid){
+
+    // إنشاء كائن الطلب
+    const order = {
+        name: name.value,
+        phone: phone.value,
+        waste: waste.value,
+        qty: qty.value,
+        unit: unit.value,
+        date: document.getElementById("delivery_date").value,
+        time: document.getElementById("delivery_time").value,
+        address: address.value,
+        notes: document.getElementById("notes").value
+    };
+
+    // جلب البيانات القديمة
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    // إضافة الطلب الجديد
+    orders.push(order);
+
+    // حفظ
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    alert("✅ تم إرسال الطلب بنجاح 🎉");
+
+    // تحويل للداش بورد
+    window.location.href = "order.html";
+}
+    }
+);
+</script>
+
+</body>
+</html>

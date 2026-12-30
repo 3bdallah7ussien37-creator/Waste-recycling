@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waste Management - Track Shipments</title>
+    <link rel="stylesheet" href="track.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+    
+    <!-- Navigation Bar -->
+
+  <nav class="navbar">
+    <div class="logo">
+    <span>♻</span>   BinWay
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="../index.html" data-key="home">Home</a></li>
+      <li><a href="../About us/About US.html" data-key="about">About Us</a></li>
+      <li><a href="../service/Service/Services.html" data-key="services">Services</a></li>
+      <li><a href="../order/order.html" data-key="order">Order</a></li>
+      <li><a href="../Track Shipments/track.html" data-key="track">Track Shipment</a></li>
+      <li><a href="../Videos/sam.html" data-key="videos">Videos</a></li>
+      <li><a href="../Report/Reportبلاغ .html" data-key="report">Report</a></li>
+      <li><a href="../factories/Factories.html" data-key="factories">factories</a></li>
+      <li><a href="../login/login.html" data-key="login">Login</a></li>
+    </ul> 
+    <div class="lang-switch">
+  <button onclick="setLang('en')">EN</button>
+  <button onclick="setLang('ar')">AR</button>
+</div>
+  </nav>
+  
+    <header>
+        <h1 data-key="h1"> Track Shipments</h1>
+      
+    </header>
+
+    <main>
+        <!-- Operations Section -->
+        <section class="operations-section">
+            <h2 data-key="op_title">Waste Management Operations</h2>
+            <p data-key="op_desc">Track the status of your waste shipments and follow each operation below:</p>
+            <div class="operations-container">
+                <div class="operation">
+    <h3 data-key="op1">Collection Request</h3>
+    <p data-key="op1p">Submit a request for waste pickup and track the progress of your request.</p>
+    <a href="../Videos/sam.html">
+    <img src="../Track Shipments/xsmart-waste-collection-system-1.webp.pagespeed.ic.uOgHbJw3V5.webp" class="op-img">
+    </a>
+</div>
+
+<div class="operation">
+    <h3 data-key="op2">Waste Collection</h3>
+    <p data-key="op2p">Collect waste from designated locations to transport to processing facilities.</p>
+    <a href="../Videos/sam.html">
+    <img src="../Track Shipments/images.jfif" class="op-img2">
+    </a>
+</div>
+
+<div class="operation">
+    <h3 data-key="op3">Waste Sorting</h3>
+    <p data-key="op3p">Separate different types of waste for proper disposal or recycling.</p>
+    <a href="../Videos/sam.html">
+    <img src="../Track Shipments/0-16-780x470.jpg" class="op-img3">
+    </a>
+</div>
+
+<div class="operation">
+    <h3 data-key="op4">Transport to factories</h3>
+    <p data-key="op4p">Waste is transported to factories after collection, sorting, and reviewing customer requests.</p>
+    <a href="../factories/Factories.html">
+    <img src="../Track Shipments/شاحنة 2.jpg" class="op-img">
+    </a>
+</div>
+                
+            </div>
+        </section>
+
+        <!-- Tracking Section -->
+       <section class="tracking-section">
+    <h2 data-key="track_title">Track Your Shipment</h2>
+    <form id="trackForm">
+        <label for="shipmentId" data-key="shipment_label">Shipment ID:</label>
+        <input type="text" id="shipmentId" placeholder="Enter shipment ID">
+        <button type="submit" data-key="track_btn">Track</button>
+    </form>
+    <div id="trackingResult"></div>
+</section>
+
+<section class="map-section">
+    <h2 class="hh2" data-key="map_title">Shipment Route</h2>
+    <div id="map"></div>
+    <div class="controls">
+        <button onclick="startTracking()" data-key="start">Start</button>
+        <button onclick="pauseTracking()" data-key="pause">Pause</button>
+    </div>
+   </section>
+
+    </main>
+
+    <footer>
+        <p data-key="footer"> Waste Management Platform © 2026 </p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+// إعداد الخريطة
+const map = L.map('map').setView([31.0364,31.3807], 12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    attribution:'© OpenStreetMap'
+}).addTo(map);
+
+// أيقونة الشاحنة
+const truckIcon = L.icon({
+    iconUrl:"https://cdn-icons-png.flaticon.com/512/1995/1995501.png",
+    iconSize:[40,40]
+});
+
+// أيقونات للمنازل والمقر
+const homeIcon = L.icon({
+    iconUrl:"https://cdn-icons-png.flaticon.com/512/25/25694.png",
+    iconSize:[35,35]
+});
+const companyIcon = L.icon({
+    iconUrl:"https://cdn-icons-png.flaticon.com/512/148/148841.png",
+    iconSize:[35,35]
+});
+
+// بيانات الشاحنات حسب Shipment ID
+const shipments = {
+    "TRK001": {
+        name: "Truck 1 - BinWay Route",
+        route: [
+            [31.0364,31.3807], // الشركة
+            [31.0380,31.3825], // منزل 1
+            [31.0395,31.3845], // منزل 2
+            [31.0410,31.3860], // منزل 3
+            [31.0369,31.4025]  // مصنع سندوب
+        ]
+    },
+
+    "TRK002": {
+        name: "Truck 2 - Delta Route",
+        route: [
+            [31.0364,31.3807], // الشركة
+            [31.0450,31.3900],
+            [31.0500,31.3950],
+            [31.0600,31.4000],
+            [31.2145,31.3570] // مصنع بلقاس
+        ]
+    },
+
+    "TRK003": {
+        name: "Truck 3 - Far Route",
+        route: [
+            [31.0364,31.3807], // الشركة
+            [31.0300,31.3700],
+            [31.0250,31.3650],
+            [31.1500,31.6300] // مصنع المنزلة
+        ]
+    },
+
+    "TRK004": {
+        name: "Truck 4 - City Route",
+        route: [
+            [31.0364,31.3807],
+            [31.0375,31.3830],
+            [31.0390,31.3850],
+            [31.0400,31.3800] // مصنع المنصورة
+        ]
+    }
+};
+
+// المقر + المنازل
+const company = L.marker([31.0364,31.3807], {icon: companyIcon}).addTo(map).bindPopup("مقر BinWay").bindTooltip("BinWay", {permanent:true, direction:"top"});
+
+const homes = [
+    [31.0380,31.3825],
+    [31.0395,31.3845],
+    [31.0410,31.3860]
+];
+homes.forEach((h,i)=>{
+    L.marker(h,{icon:homeIcon}).addTo(map).bindPopup(`منزل ${i+1}`).bindTooltip(`منزل ${i+1}`,{permanent:true,direction:"top"});
+});
+
+// بيانات المصانع
+const factories = [
+    {name:"مصنع تدوير القمامة بسندوب", coords:[31.0369,31.4025]},
+    {name:"مصنع تدوير القمامة بلقاس", coords:[31.2145,31.3570]},
+    {name:"مصنع تدوير المخلفات بالمنزلة", coords:[31.1500,31.6300]},
+    {name:"مصنع تدوير البلاستيك - المنصورة", coords:[31.0400,31.3800]}
+];
+
+// إضافة ماركرات المصانع
+factories.forEach(f=>{
+    f.marker = L.marker(f.coords)
+        .addTo(map)
+        .bindPopup(f.name)
+        .bindTooltip(f.name,{permanent:true,direction:"top"});
+});
+
+// متغيرات الحركة
+let trucks = {};      // كل الشاحنات
+let intervals = {};   // كل حركة لوحدها
+let routes = {};
+let indexes = {};
+let progress = {};
+
+// عند الضغط على Track
+const form = document.getElementById('trackForm');
+form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const id = document.getElementById('shipmentId').value.trim();
+
+    if(!shipments[id]){
+        alert("Shipment ID not found");
+        return;
+    }
+
+    if(trucks[id]){
+        map.removeLayer(trucks[id]);
+        clearInterval(intervals[id]);
+    }
+
+    routes[id] = shipments[id].route;
+    indexes[id] = 0;
+    progress[id] = 0;
+
+    L.polyline(routes[id], {color:'blue', weight:5}).addTo(map);
+
+    trucks[id] = L.marker(routes[id][0], {icon: truckIcon}).addTo(map);
+
+    map.fitBounds(routes[id]);
+
+    document.getElementById('trackingResult').innerHTML =
+        `Tracking <strong>${shipments[id].name}</strong>`;
+
+    
+
+    // إزالة الشاحنة القديمة إذا موجودة
+    if(truck) map.removeLayer(truck);
+
+    routeCoords = shipments[id].route;
+
+    // رسم خط المسار الأزرق
+    L.polyline(routeCoords, {color:'blue', weight:5}).addTo(map);
+
+    // إضافة الشاحنة الجديدة
+    truck = L.marker(routeCoords[0], {icon: truckIcon}).addTo(map);
+    map.panTo(routeCoords[0]);
+
+    index = 0;
+    t = 0;
+    moving = false;
+    document.getElementById('trackingResult').innerHTML = `Showing route for <strong>${id}</strong>`;
+
+});
+
+// حركة Smooth للشاحنة
+function moveSmooth(){
+    if(!routeCoords || index >= routeCoords.length-1){
+        clearInterval(interval);
+        moving = false;
+        return;
+    }
+
+    let [lat1,lng1] = routeCoords[index];
+    let [lat2,lng2] = routeCoords[index+1];
+
+    t += 0.002; // سرعة الحركة
+
+    if(t >= 1){
+        t = 0;
+        index++;
+    }
+
+    let newLat = lat1 + (lat2-lat1)*t;
+    let newLng = lng1 + (lng2-lng1)*t;
+
+    truck.setLatLng([newLat,newLng]);
+    map.panTo([newLat,newLng]);
+
+    // تحقق وصول للمصانع وتغيير أيقونة عند الوصول
+    factories.forEach(f=>{
+        if(!f.completed){
+            let distance = map.distance([newLat,newLng], f.coords);
+            if(distance < 50){
+                f.marker.setIcon(L.icon({
+                    iconUrl:"https://cdn-icons-png.flaticon.com/512/190/190411.png",
+                    iconSize:[35,35]
+                }));
+                f.completed = true;
+            }
+        }
+    });
+}
+
+// Start / Pause
+function startTracking(){
+    const id = document.getElementById('shipmentId').value.trim();
+
+    if(!routes[id]) return;
+
+    clearInterval(intervals[id]);
+
+    intervals[id] = setInterval(() => {
+        moveTruck(id);
+    }, 30);
+}
+
+function pauseTracking(){
+    const id = document.getElementById('shipmentId').value.trim();
+
+    if(intervals[id]){
+        clearInterval(intervals[id]);
+    }
+}
+
+
+
+function moveTruck(id){
+    let route = routes[id];
+    if(!route) return;
+
+    if(indexes[id] >= route.length - 1){
+        clearInterval(intervals[id]);
+        return;
+    }
+
+    let [lat1, lng1] = route[indexes[id]];
+    let [lat2, lng2] = route[indexes[id] + 1];
+
+    progress[id] += 0.0004;
+
+    if(progress[id] >= 1){
+        progress[id] = 0;
+        indexes[id]++;
+    }
+
+    let newLat = lat1 + (lat2 - lat1) * progress[id];
+    let newLng = lng1 + (lng2 - lng1) * progress[id];
+
+    trucks[id].setLatLng([newLat, newLng]);
+}
+
+const translations = {
+  en: {
+    h1: "Track Shipments",
+    op_title: "Waste Management Operations",
+    op_desc: "Track the status of your waste shipments and follow each operation below:",
+    track_title: "Track Your Shipment",
+    shipment_label: "Shipment ID:",
+    track_btn: "Track",
+    map_title: "Shipment Route",
+    start: "Start",
+    pause: "Pause",
+    footer: "Waste Management Platform © 2026",
+   op1: "Collection Request",
+op1p: "Submit a request for waste pickup and track the progress of your request.",
+
+op2: "Waste Collection",
+op2p: "Collect waste from designated locations to transport to processing facilities.",
+
+op3: "Waste Sorting",
+op3p: "Separate different types of waste for proper disposal or recycling.",
+
+op4: "Transport to factories",
+op4p: "Waste is transported to factories after collection, sorting, and reviewing customer requests.",
+ placeholder: "Enter shipment ID",
+ home: "Home",
+about: "About Us",
+services: "Services",
+order: "Order",
+track: "Track Shipment",
+videos: "Videos",
+report: "Report",
+factories: "Factories",
+login: "Login",
+  },
+
+  ar: {
+    h1: "تتبع الشحنات",
+    op_title: "عمليات إدارة النفايات",
+    op_desc: "تابع حالة شحنات النفايات الخاصة بك من خلال العمليات التالية:",
+    track_title: "تتبع الشحنة",
+    shipment_label: "رقم الشحنة:",
+    track_btn: "تتبع",
+    map_title: "مسار الشحنة",
+    start: "بدء",
+    pause: "إيقاف",
+    footer: "منصة إدارة النفايات © 2026",
+    op1: "طلب جمع النفايات",
+op1p: "قم بإرسال طلب لجمع النفايات وتتبع حالة الطلب الخاص بك.",
+
+op2: "جمع النفايات",
+op2p: "يتم جمع النفايات من المواقع المحددة لنقلها إلى أماكن المعالجة.",
+
+op3: "فرز النفايات",
+op3p: "يتم فصل أنواع النفايات المختلفة لإعادة التدوير أو التخلص منها بشكل صحيح.",
+
+op4: "النقل إلى المصانع",
+op4p: "يتم نقل النفايات إلى المصانع بعد الجمع والفرز ومراجعة الطلبات.",
+ placeholder: "ادخل رقم الشحنة",
+ home: "الرئيسية",
+about: "من نحن",
+services: "الخدمات",
+order: "الطلبات",
+track: "تتبع الشحنات",
+videos: "الفيديوهات",
+report: "بلاغ",
+factories: "المصانع",
+login: "تسجيل الدخول",
+  }};
+
+function setLang(lang) {
+  document.querySelectorAll("[data-key]").forEach(el => {
+    let key = el.getAttribute("data-key");
+    if (translations[lang][key]) {
+      el.innerText = translations[lang][key];
+    }
+  });
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll(".lang-switch button").forEach(b => b.classList.remove("active"));
+  document.querySelector(`.lang-switch button[onclick="setLang('${lang}')"]`)
+    .classList.add("active");
+}
+</script>
+
+
+
+
+</script>
+</body>
+</html>

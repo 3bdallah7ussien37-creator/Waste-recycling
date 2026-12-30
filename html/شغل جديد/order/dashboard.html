@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f0f2f5;
+    padding: 20px;
+}
+h2 {
+    text-align: center;
+    font-size: 30px;
+}
+
+/* الكروت */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.card {
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.card h3 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+.total { background: #34495e; }
+.pending { background: #e67e22; }
+.progress { background: #3498db; }
+.done { background: #2ecc71; }
+
+/* البحث */
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.controls input, .controls select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* الجدول */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.table th, .table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+.table th {
+    background: #2c5364;
+    color: #fff;
+}
+
+/* أزرار */
+.btn {
+    padding: 5px 10px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.delete {
+    background: red;
+    color: white;
+}
+
+/* الحالة */
+.status-select {
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-weight: bold;
+    cursor: pointer;
+}
+.status-select option[value="قيد الانتظار"] { color: orange; }
+.status-select option[value="قيد التنفيذ"] { color: blue; }
+.status-select option[value="تم"] { color: green; }
+
+</style>
+</head>
+
+<body>
+
+<h2> إدارة الطلبات 📊</h2>
+
+<!-- الكروت -->
+<div class="stats">
+    <div class="card total">
+        <h3 id="totalOrders">0</h3>
+        <p>إجمالي الطلبات</p>
+    </div>
+
+    <div class="card pending">
+        <h3 id="pendingOrders">0</h3>
+        <p>قيد الانتظار</p>
+    </div>
+
+    <div class="card progress">
+        <h3 id="progressOrders">0</h3>
+        <p>قيد التنفيذ</p>
+    </div>
+
+    <div class="card done">
+        <h3 id="doneOrders">0</h3>
+        <p>تم التنفيذ</p>
+    </div>
+</div>
+
+<!-- البحث والفلترة -->
+<div class="controls">
+    <input type="text" id="search" placeholder="🔍 بحث بالاسم أو التليفون">
+    
+    <select id="filterStatus">
+        <option value="">كل الحالات</option>
+        <option value="قيد الانتظار">قيد الانتظار</option>
+        <option value="قيد التنفيذ">قيد التنفيذ</option>
+        <option value="تم">تم</option>
+    </select>
+</div>
+
+<!-- الجدول -->
+<table class="table">
+<thead>
+<tr>
+<th>الاسم</th>
+<th>التليفون</th>
+<th>النوع</th>
+<th>الكمية</th>
+<th>  تاريخ التسليم</th>
+<th>الحالة</th>
+<th>حذف</th>
+</tr>
+</thead>
+
+<tbody id="ordersTable"></tbody>
+</table>
+
+<script>
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+// تنظيف البيانات القديمة (لو كان فيه ملغي)
+orders.forEach(order => {
+    if(order.status === "ملغي"){
+        order.status = "قيد الانتظار";
+    }
+});
+
+const table = document.getElementById("ordersTable");
+const searchInput = document.getElementById("search");
+const filterStatus = document.getElementById("filterStatus");
+
+// عرض الطلبات
+function displayOrders(){
+    const search = searchInput.value.toLowerCase();
+    const statusFilter = filterStatus.value;
+
+    table.innerHTML = "";
+
+    orders.forEach((order, index) => {
+
+        if(
+            (order.name.toLowerCase().includes(search) ||
+             order.phone.includes(search)) &&
+
+            (statusFilter === "" || order.status === statusFilter)
+        ){
+
+            table.innerHTML += `
+            <tr>
+                <td>${order.name}</td>
+                <td>${order.phone}</td>
+                <td>${order.waste}</td>
+                <td>${order.qty} ${order.unit}</td>
+
+                <td>
+                    ${order.date ? order.date : "-"}
+                    ${order.time ? " - " + order.time : ""}
+                </td>
+
+                <td>
+                    <select class="status-select" onchange="changeStatus(${index}, this.value)">
+                        <option value="قيد الانتظار" ${order.status==="قيد الانتظار"?"selected":""}>قيد الانتظار</option>
+                        <option value="قيد التنفيذ" ${order.status==="قيد التنفيذ"?"selected":""}>قيد التنفيذ</option>
+                        <option value="تم" ${order.status==="تم"?"selected":""}>تم</option>
+                    </select>
+                </td>
+
+                <td>
+                    <button class="btn delete" onclick="deleteOrder(${index})">حذف</button>
+                </td>
+            </tr>
+            `;
+        }
+    });
+
+    updateStats();
+}
+
+// تغيير الحالة
+function changeStatus(index, newStatus){
+    orders[index].status = newStatus;
+    localStorage.setItem("orders", JSON.stringify(orders));
+    displayOrders();
+}
+
+// حذف
+function deleteOrder(index){
+    orders.splice(index,1);
+    localStorage.setItem("orders", JSON.stringify(orders));
+    displayOrders();
+}
+
+// الإحصائيات
+function updateStats(){
+    let total = orders.length;
+    let pending = 0;
+    let progress = 0;
+    let done = 0;
+
+    orders.forEach(order => {
+        if(order.status === "قيد الانتظار") pending++;
+        else if(order.status === "قيد التنفيذ") progress++;
+        else if(order.status === "تم") done++;
+    });
+
+    document.getElementById("totalOrders").textContent = total;
+    document.getElementById("pendingOrders").textContent = pending;
+    document.getElementById("progressOrders").textContent = progress;
+    document.getElementById("doneOrders").textContent = done;
+}
+
+// أحداث
+searchInput.addEventListener("input", displayOrders);
+filterStatus.addEventListener("change", displayOrders);
+
+// تشغيل
+displayOrders();
+</script>
+
+</body>
+</html>

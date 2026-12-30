@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم | إدارة البلاغات</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family:'Cairo',sans-serif;
+    background:#f4f6f9;
+    padding:20px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* ==== الإحصائيات ==== */
+.stats{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.card{
+    flex:1;
+    min-width:180px;
+    background:white;
+    padding:15px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    margin:5px 0;
+}
+
+/* ==== البحث والفلترة ==== */
+.controls{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+    flex-wrap:wrap;
+}
+
+input, select{
+    padding:8px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+/* ==== الجدول ==== */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+th, td{
+    padding:8px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+th{
+    background:#2c5364;
+    color:white;
+}
+
+.status{
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:13px;
+    color:white;
+}
+
+.new{ background:#e74c3c; }
+.progress{ background:#f39c12; }
+.done{ background:#27ae60; }
+
+button{
+    padding:5px 10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.delete-btn{
+    background:red;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<h2>لوحة إدارة البلاغات</h2>
+
+<!-- ===== الإحصائيات ===== -->
+<div class="stats">
+    <div class="card">
+        <h3 id="totalReports">0</h3>
+        <p>إجمالي البلاغات</p>
+    </div>
+
+    <div class="card">
+        <h3 id="newReports">0</h3>
+        <p>بلاغات جديدة</p>
+    </div>
+
+    <div class="card">
+        <h3 id="progressReports">0</h3>
+        <p>جاري التنفيذ</p>
+    </div>
+
+    <div class="card">
+        <h3 id="doneReports">0</h3>
+        <p>تم الحل</p>
+    </div>
+</div>
+
+<!-- ===== البحث والفلترة ===== -->
+<div class="controls">
+    <input type="text" id="searchInput" placeholder="🔎 بحث عن بلاغ...">
+    
+    <select id="filterStatus">
+        <option value="all">كل الحالات</option>
+        <option value="جديد">جديد</option>
+        <option value="جاري التنفيذ">جاري التنفيذ</option>
+        <option value="تم الحل">تم الحل</option>
+    </select>
+</div>
+
+<!-- ===== الجدول ===== -->
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>النوع</th>
+<th>الموقع</th>
+<th>الوصف</th>
+<th>الهاتف</th>
+<th>التاريخ</th>
+<th>الحالة</th>
+<th>تغيير الحالة</th>
+<th>حذف</th>
+</tr>
+</thead>
+<tbody id="reportTable"></tbody>
+</table>
+
+<script>
+function loadReports(){
+    const reports = JSON.parse(localStorage.getItem("reports")) || [];
+    const table = document.getElementById("reportTable");
+    const search = document.getElementById("searchInput").value.toLowerCase();
+    const filter = document.getElementById("filterStatus").value;
+
+    table.innerHTML = "";
+
+    let newCount=0, progressCount=0, doneCount=0;
+
+    reports.forEach((report,index)=>{
+
+        if(report.status=="جديد") newCount++;
+        if(report.status=="جاري التنفيذ") progressCount++;
+        if(report.status=="تم الحل") doneCount++;
+
+        if(
+            (filter=="all" || report.status==filter) &&
+            (report.type.toLowerCase().includes(search) ||
+             report.location.toLowerCase().includes(search) ||
+             report.description.toLowerCase().includes(search))
+        ){
+
+            let statusClass = report.status === "جديد" ? "new" :
+                              report.status === "جاري التنفيذ" ? "progress" : "done";
+
+            table.innerHTML += `
+            <tr>
+                <td>${index+1}</td>
+                <td>${report.type}</td>
+                <td>${report.location}</td>
+                <td>${report.description}</td>
+                <td>${report.phone}</td>
+                <td>${report.date}</td>
+                <td><span class="status ${statusClass}">${report.status}</span></td>
+                <td>
+                    <select onchange="updateStatus(${report.id}, this.value)">
+                        <option ${report.status=="جديد"?"selected":""}>جديد</option>
+                        <option ${report.status=="جاري التنفيذ"?"selected":""}>جاري التنفيذ</option>
+                        <option ${report.status=="تم الحل"?"selected":""}>تم الحل</option>
+                    </select>
+                </td>
+                <td><button class="delete-btn" onclick="deleteReport(${report.id})">حذف</button></td>
+            </tr>
+            `;
+        }
+    });
+
+    // تحديث الإحصائيات
+    document.getElementById("totalReports").innerText = reports.length;
+    document.getElementById("newReports").innerText = newCount;
+    document.getElementById("progressReports").innerText = progressCount;
+    document.getElementById("doneReports").innerText = doneCount;
+}
+
+function updateStatus(id,newStatus){
+    let reports = JSON.parse(localStorage.getItem("reports")) || [];
+    reports = reports.map(r=>{
+        if(r.id==id) r.status=newStatus;
+        return r;
+    });
+    localStorage.setItem("reports", JSON.stringify(reports));
+    loadReports();
+}
+
+function deleteReport(id){
+    let reports = JSON.parse(localStorage.getItem("reports")) || [];
+    reports = reports.filter(r=>r.id!=id);
+    localStorage.setItem("reports", JSON.stringify(reports));
+    loadReports();
+}
+
+document.getElementById("searchInput").addEventListener("input", loadReports);
+document.getElementById("filterStatus").addEventListener("change", loadReports);
+
+loadReports();
+</script>
+
+</body>
+</html>

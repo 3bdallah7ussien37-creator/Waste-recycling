@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Users</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+h2 {
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: #2d5a27;
+    color: white;
+}
+
+.btn {
+    padding: 6px 10px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.card {
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.card h3 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.total { background: #2d3436; }
+.email { background: #0984e3; }
+.accounts { background: #6c5ce7; }
+
+</style>
+</head>
+
+<body>
+
+<h2> تسجيلات المستخدمين 👤  </h2>
+
+<div class="stats">
+
+    <div class="card total">
+        <h3 id="totalUsers">0</h3>
+        <p>إجمالي المستخدمين</p>
+    </div>
+
+    <div class="card email">
+        <h3 id="totalEmails">0</h3>
+        <p>الإيميلات المسجلة</p>
+    </div>
+
+    <div class="card accounts">
+        <h3 id="totalAccounts">0</h3>
+        <p>الحسابات</p>
+    </div>
+
+</div>
+<button onclick="addTestData()" class="btn">إضافة بيانات تجريبية</button>
+
+<table>
+<thead>
+<tr>
+    <th>الاسم</th>
+    <th>الإيميل</th>
+    <th>كلمة المرور</th>
+    <th>وقت التسجيل</th>
+    <th>حذف</th>
+</tr>
+</thead>
+
+<tbody id="usersTable"></tbody>
+</table>
+
+<script>
+
+// حماية الصفحة
+if(localStorage.getItem("loggedIn") !== "true"){
+    window.location.href = "login.html";
+}
+
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+const table = document.getElementById("usersTable");
+
+function render(){
+    table.innerHTML = "";
+
+    users.forEach((u, i) => {
+        table.innerHTML += `
+        <tr>
+            <td>${u.name}</td>
+            <td>${u.email}</td>
+            <td>${u.password}</td>
+            <td>${u.time}</td>
+            <td>
+                <button class="btn" onclick="del(${i})">حذف</button>
+            </td>
+        </tr>
+        `;
+    });
+}
+function del(i){
+    users.splice(i,1);
+    localStorage.setItem("users", JSON.stringify(users));
+    render();
+    updateStats();
+}
+
+
+render();
+updateStats();
+
+
+function updateStats(){
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    document.getElementById("totalUsers").textContent = users.length;
+    document.getElementById("totalEmails").textContent = users.length;
+    document.getElementById("totalAccounts").textContent = users.length;
+}
+function addTestData(){
+    let users = [
+        {
+            name: "أحمد محمد",
+            email: "ahmed@test.com",
+            password: "123456",
+            time: new Date().toLocaleString()
+        },
+        {
+            name: "سارة علي",
+            email: "sara@test.com",
+            password: "123456",
+            time: new Date().toLocaleString()
+        }
+    ];
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    render();
+    updateStats();
+
+    alert("تم إضافة بيانات تجريبية ✅");
+}
+
+</script>
+
+</body>
+</html>
