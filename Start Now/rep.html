@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waste Path Management Report</title>
+    <style>
+        /* 1. Global Styles */
+        :root {
+            --deep-forest-green: #145a32; /* أخضر غامق جداً */
+            --rich-green: #1e8449;        /* أخضر غني */
+            --dark-text: #2c3e50;
+            --bg-light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color:rgb(227, 233, 228); /*var(--bg-light)*/
+            color: var(--dark-text);
+            line-height: 1.6;
+            
+        }
+        
+          
+.navbar {
+   background: linear-gradient(to right, #21663f, #974107);
+  display: flex;
+  align-items: center;
+  
+  padding: 5px 20px; /* صغرنا الارتفاع */
+  height: 45px;      /* حددنا ارتفاع ثابت */
+  margin-bottom: 0px;
+
+}
+
+.logo {
+  color: #fff;
+  font-size: 22px; /* أصغر */
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 18px; /* مسافات أقل */
+}
+
+.nav-links li a {
+  color: #e8f5e9;
+  text-decoration: none;
+  font-size: 15px; /* أصغر */
+  margin-left: 3px;
+}
+.nav-links li a:hover {
+  color: #ffffffb6;
+}
+
+
+
+        /* 2. Header Section */
+        header {
+            /* تدرج لوني بين درجات الأخضر الغامق */
+            background: linear-gradient(135deg, #0d3b21, var(--deep-forest-green));
+            color: white;
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* 3. Main Container */
+        .container {
+            max-width: 900px;
+            margin: -50px auto 50px;
+            padding: 0 20px;
+        }
+
+        /* 4. Content Cards */
+        .report-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border: 1px solid #edf2f7;
+        }
+
+        h2 {
+            color: var(--deep-forest-green); /* العنوان بالأخضر الغامق */
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        h2::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--rich-green); /* الخط الجانبي أخضر حيوي */
+            margin-right: 12px;
+            border-radius: 2px;
+        }
+
+        /* 5. Statistics Boxes */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .stat-box {
+            background: #d5dfd8; /* خلفية هادئة جداً تميل للأخضر الفاتح */
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 32px;
+            color: var(--deep-forest-green); /* الأرقام بالأخضر الغامق */
+            margin-bottom: 5px;
+        }
+
+        .stat-box span {
+            font-size: 0.9rem;
+            color: #5d6d7e;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* 6. Professional Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #64748b;
+            text-align: left;
+            padding: 15px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #edf2f7;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .highlight {
+            color: var(--rich-green); /* تمييز السنوات بالأخضر */
+            font-weight: bold;
+        }
+
+        /* 7. Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: white;
+            font-size: 0.9rem;
+            background-color: #0d3b21;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .report-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    
+    <!-- Navigation Bar -->
+
+  <nav class="navbar">
+    <div class="logo">
+    <span>♻</span>   BinWay
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../About us/About US.html">About Us</a></li>
+      <li><a href="../service/Service/Services.html">Services</a></li>
+      <li><a href="../order/order.html">Order</a></li>
+      <li><a href="../Track Shipments/track.html">Track Shipment</a></li>
+      <li><a href="../Videos/sam.html">Videos</a></li>
+      <li><a href="../Report/Reportبلاغ .html">Report</a></li>
+      <li><a href="../factories/Factories.html">factories</a></li>
+      <li><a href="../login/login.html">Login</a></li>
+    </ul> 
+  </nav>
+
+<header>
+    <h1>Waste Path Management</h1>
+    <p>Data-Driven Insights for Global Sustainability</p>
+</header>
+
+<div class="container">
+
+    <div class="report-card">
+        <h2>Executive Summary</h2>
+        <p>Our project addresses the critical challenge of urban waste by implementing a <b>Smart Path Management</b> system. We aim to bridge the gap between waste generation and effective recycling through real-time tracking and route optimization.</p>
+    </div>
+
+    <div class="report-card">
+        <h2>Key Global Indicators</h2>
+        <div class="stats-container">
+            <div class="stat-box">
+                <strong>2.01B</strong>
+                <span>Tons Generated</span>
+            </div>
+            <div class="stat-box">
+                <strong>33%</strong>
+                <span>Mismanaged</span>
+            </div>
+            <div class="stat-box">
+                <strong>0.74kg</strong>
+                <span>Daily Per Capita</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="report-card">
+        <h2>Decomposition Timeline</h2>
+        <p>The urgency of managing the "Waste Path" is highlighted by the natural lifespan of materials:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Material Category</th>
+                    <th>Environmental Lifespan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Glass Bottles</td>
+                    <td class="highlight">1,000,000 Years</td>
+                </tr>
+                <tr>
+                    <td>Plastic Bottles</td>
+                    <td class="highlight">450 Years</td>
+                </tr>
+                <tr>
+                    <td>Aluminum Cans</td>
+                    <td class="highlight">200 Years</td>
+                </tr>
+                <tr>
+                    <td>Plastic Bags</td>
+                    <td class="highlight">20 Years</td>
+                </tr>
+                <tr>
+                    <td>Paper Waste</td>
+                    <td class="highlight">6 Weeks</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2026 Waste Path Management | Verified World Bank Statistics
+</footer>
+
+</body>
+</html>

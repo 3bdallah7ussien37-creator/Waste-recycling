@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل مصانع تدوير النفايات </title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  direction:rtl;
+  background:rgb(227, 233, 228);
+}
+ 
+    
+.navbar {
+   background: linear-gradient(to right, #21663f, #974107);
+  display: flex;
+  align-items: center;
+  direction: ltr;
+  padding: 5px 20px; /* صغرنا الارتفاع */
+  height: 37px;      /* حددنا ارتفاع ثابت */
+  margin-bottom: 0px;
+
+}
+
+.logo {
+  color: #fff;
+  font-size: 20px; /* أصغر */
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 18px; /* مسافات أقل */
+}
+
+.nav-links li a {
+  color: #e8f5e9;
+  text-decoration: none;
+  font-size: 12px; /* أصغر */
+  margin-left: 3px;
+}
+.nav-links li a:hover {
+  color: #ffffffb6;
+}
+
+
+
+header{
+  background:#1d5837;
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+
+.container{
+  display:flex;
+  height:calc(100vh - 80px);
+}
+
+.sidebar{
+  width:55%;
+  background:white;
+  padding:20px;
+  overflow-y:auto;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.search input{
+  width:100%;
+  padding:10px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  margin-bottom:10px;
+}
+
+.counter{
+  background:#dcfce7;
+  padding:8px;
+  border-radius:6px;
+  margin-bottom:15px;
+  font-weight:bold;
+  color:#065f46;
+}
+
+.factory{
+  background:#f1f5f9;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:12px;
+  transition:0.3s;
+}
+
+.factory:hover{
+  background:#d1fae5;
+}
+
+.factory h3{
+  margin:0 0 5px 0;
+  color:#047857;
+}
+
+.btn{
+  display:inline-block;
+  padding:6px 12px;
+  margin-top:8px;
+  border-radius:5px;
+  text-decoration:none;
+  color:white;
+  font-size:13px;
+  background:#2563eb;
+}
+.btn:hover{
+    background: #193675;
+}
+.map-container{
+  width:45%;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:10px;
+}
+
+#mapFrame{
+  width:100%;
+  height:70vh;   /* حجم أصغر */
+  border:none;
+  border-radius:10px;
+}
+
+.fullscreen-btn{
+  position:absolute;
+  top:10px;
+  left:10px;
+  z-index:999;
+  padding:6px 12px;
+  background:#111827;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:13px;
+}
+
+footer{
+  background:#1d5837;
+  color:white;
+  text-align:center;
+  padding:25px;
+  margin-top: 30px;
+  
+}
+.details{
+  background: linear-gradient(to right, #16a34a, #15803d);
+}
+
+.details:hover{
+  background: linear-gradient(to right, #15803d, #14532d);
+}
+
+.lang-switch{
+  display:flex;
+  gap:6px;
+  align-items:center;
+  margin-left:auto;
+}
+
+/* شكل الأزرار */
+.lang-switch button{
+  padding:6px 12px;
+  border:1px solid rgba(255,255,255,0.4);
+  background:transparent;
+  color:white;
+  font-size:12px;
+  border-radius:20px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* hover */
+.lang-switch button:hover{
+  background:white;
+  color:#21663f;
+  transform:scale(1.05);
+}
+
+/* الزر النشط */
+.lang-switch button.active{
+  background:white;
+  color:#21663f;
+  font-weight:bold;
+  border:1px solid white;
+}
+</style>
+</head>
+
+<body>
+  
+    <!-- Navigation Bar -->
+
+  <nav class="navbar">
+    <div class="logo">
+    <span>♻</span>   BinWay
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="../index.html" data-key="home">Home</a></li>
+      <li><a href="../About us/About US.html" data-key="about">About Us</a></li>
+      <li><a href="../service/Service/Services.html" data-key="services">Services</a></li>
+      <li><a href="../order/order.html" data-key="order">Order</a></li>
+      <li><a href="../Track Shipments/track.html" data-key="track">Track Shipment</a></li>
+      <li><a href="../Videos/sam.html" data-key="videos">Videos</a></li>
+      <li><a href="../Report/Reportبلاغ .html" data-key="report">Report</a></li>
+      <li><a href="../factories/Factories.html" data-key="factories">factories</a></li>
+      <li><a href="../login/login.html" data-key="login">Login</a></li>
+    </ul> 
+    <div class="lang-switch">
+   <button onclick="setLang('en')">EN</button>
+   <button onclick="setLang('ar')">AR</button>
+</div>
+  </nav>
+
+<header>
+<h2>دليل مصانع تدوير النفايات ♻ </h2>
+</header>
+
+<div class="container">
+
+<!-- القائمة يمين -->
+<div class="sidebar">
+
+<div class="search">
+<input type="text" id="search" placeholder="ابحث باسم المصنع..." onkeyup="filterFactories()">
+</div>
+
+<div class="counter">
+عدد المصانع: <span id="count">4</span>
+</div>
+
+<div class="factory">
+<h3>مصنع تدوير القمامة بسندوب</h3>
+<p>📍 سندوب - مخلفات صلبة</p>
+
+<div style="display:flex; gap:8px; margin-top:8px;">
+
+  <a href="#" class="btn" onclick="showLocation('سندوب الدقهلية')">
+    عرض الموقع
+  </a>
+
+  <a href="../factories/تفاصيل عن 4 مصانع/Sindob.html" class="btn details">
+    تفاصيل المصنع
+  </a>
+
+</div>
+</div>
+
+<div class="factory">
+<h3>مصنع تدوير القمامة بلقاس</h3>
+<p>📍 بلقاس - تدوير قمامة</p>
+
+<div style="display:flex; gap:8px; margin-top:8px;">
+
+  <a href="#" class="btn" onclick="showLocation('بلقاس الدقهلية')">
+    عرض الموقع
+  </a>
+
+  <a href="../factories/تفاصيل عن 4 مصانع/Belqas.html" class="btn details">
+    تفاصيل المصنع
+  </a>
+
+</div>
+
+</div>
+
+<div class="factory">
+<h3>مصنع تدوير المخلفات بالمنزلة</h3>
+<p>📍 المنزلة - مخلفات صلبة</p>
+
+<div style="display:flex; gap:8px; margin-top:8px;">
+
+  <a href="#" class="btn" onclick="showLocation('المنزلة الدقهلية')">
+    عرض الموقع
+  </a>
+
+  <a href="../factories/تفاصيل عن 4 مصانع/El Manzala.html" class="btn details">
+    تفاصيل المصنع
+  </a>
+
+</div>
+</div>
+
+<div class="factory">
+<h3>مصنع تدوير البلاستيك - المنصورة</h3>
+<p>📍 المنصورة - تدوير بلاستيك</p>
+
+<div style="display:flex; gap:8px; margin-top:8px;">
+
+  <a href="#" class="btn" onclick="showLocation('المنصورةالدقهلية')">
+    عرض الموقع
+  </a>
+
+  <a href="../factories/تفاصيل عن 4 مصانع/El mansoura.html" class="btn details">
+    تفاصيل المصنع
+  </a>
+
+</div>
+</div>
+
+</div>
+
+<!-- الخريطة يسار -->
+<div class="map-container">
+
+<button class="fullscreen-btn" onclick="toggleFullScreen()">🔍 تكبير الخريطة</button>
+
+<iframe
+id="mapFrame"
+src="https://www.google.com/maps?q=محافظة+الدقهلية&output=embed">
+</iframe>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 منصة إدارة مسار تدوير النفايات
+</footer>
+
+<script>
+function showLocation(place){
+  document.getElementById("mapFrame").src =
+  "https://www.google.com/maps?q=" + encodeURIComponent(place) + "&output=embed";
+}
+
+function filterFactories(){
+  const value = document.getElementById("search").value.toLowerCase();
+  const items = document.querySelectorAll(".factory");
+  let visibleCount = 0;
+
+  items.forEach(item=>{
+    if(item.textContent.toLowerCase().includes(value)){
+      item.style.display = "block";
+      visibleCount++;
+    } else {
+      item.style.display = "none";
+    }
+  });
+
+  document.getElementById("count").textContent = visibleCount;
+}
+
+function toggleFullScreen(){
+  const map = document.getElementById("mapFrame");
+  if (!document.fullscreenElement) {
+    map.requestFullscreen();
+  } else {
+    document.exitFullscreen();
+  }
+}
+function setLang(lang) {
+
+  document.querySelectorAll("[data-key]").forEach(el => {
+    const key = el.getAttribute("data-key");
+
+    if(translations[lang][key]){
+      el.innerText = translations[lang][key];
+    }
+  });
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+}
+
+const translations = {
+en: {
+home: "Home",
+about: "About Us",
+services: "Services",
+order: "Order",
+track: "Track Shipment",
+videos: "Videos",
+report: "Report",
+factories: "Factories",
+login: "Login",
+
+},
+ar:{
+home: "الرئيسية",
+about: "من نحن",
+services: "الخدمات",
+order: "الطلبات",
+track: "تتبع الشحنات",
+videos: "الفيديوهات",
+report: "بلاغ",
+factories: "المصانع",
+login: "تسجيل الدخول",
+
+
+}
+};
+
+</script>
+
+</body>
+</html>
+
+

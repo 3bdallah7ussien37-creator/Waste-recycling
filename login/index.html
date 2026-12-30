@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> BinWay </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="../images/اللوجو.jpeg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+
+  <nav class="navbar">
+    <div class="logo">
+    <span>♻</span>   BinWay
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../About us/About US.html">About Us</a></li>
+      <li><a href="../service/Service/Services.html">Services</a></li>
+      <li><a href="../order/order.html">Order</a></li>
+      <li><a href="../Track Shipments/track.html">Track Shipment</a></li>
+      <li><a href="../Videos/sam.html">Videos</a></li>
+      <li><a href="../Report/Reportبلاغ .html">Report</a></li>
+      <li><a href="../factories/Factories.html">factories</a></li>
+      <li><a href="../login/login.html">Login</a></li>
+    </ul> 
+<div class="translate-box">
+  <div id="google_translate_element"></div>
+</div>
+     <div class="search-wrapper">
+      <i class="fas fa-search" onclick="toggleSearch()"></i>
+      <input type="text" id="searchInput" placeholder="Search....">
+      
+    </div>
+   <div class="lang-switch">
+  <i class="fas fa-globe"></i>
+  <button onclick="changeLang('en')">EN</button>
+  <button onclick="changeLang('ar')">AR</button>
+</div>
+
+<!-- مترجم جوجل (مخفي) -->
+<div id="google_translate_element" style="display:none;"></div>
+
+  </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="text">
+            <h1>Welcome to BinWay</h1>
+            <p>BinWay It's an integrated platform for waste management and recycling,
+                 aiming to turn waste into eco-friendly products that support the local economy and reduce negative environmental impact
+                 The company provides waste collection, sorting, and processing services for homes, businesses,
+                 and factories to produce reusable raw materials. </p>
+              <h5>Egypt deserves the best</h5>    
+            <button><a href="../Start Now/information.html"> Start Now</button></a>
+        </div>
+
+        <div class="pic">
+            <img src="../login/WhatsApp .jpg"  alt="recycle" width="600" height="400">
+        </div>
+    </section>
+    
+    <section class="testimonials">
+  <h2>ماذا يقول عملاؤنا</h2>
+  <p class="subtitle">
+    مئات العملاء يعتمدون على خدماتنا.. وإليك بعض مما قالوه عن خدماتنا
+  </p>
+
+  <div class="cards">
+
+    <!-- Card 1 -->
+    <div class="card">
+      <p class="text">
+        
+        خدمة رائعة وأسعار مناسبة. ساعدونا في التخلص من النفايات بطريقة آمنة وصديقة للبيئة، وكمان وفروا لنا تقارير دورية عن كميات النفايات اللي تم تدويرها. تجربة ممتازة.
+
+
+      </p>
+      <div class="user">
+        <img src="../images/ppho.jpg" alt="">
+        <div>
+          <h4>ساميه</h4>
+          <span>مؤسس مشارك </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <p class="text">
+         من أفضل الشركات اللي تعاملنا معها في مجال تدوير النفايات. الاستجابة سريعة، والجمع يتم في مواعيد ثابتة بدون أي تأخير. ساعدونا نطبق معايير السلامة والبيئة داخل شركتنا 
+
+      </p>
+      <div class="user">
+        <img src="../images/pic.jpg" alt="">
+        <div>
+          <h4>نوران</h4>
+          <span>مدير فني </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <p class="text">
+شركة تدوير النفايات قدمت لنا خدمة ممتازة ووفرت علينا وقت كبير في إدارة المخلفات. فريقهم ملتزم جدًا ويعمل باحترافية عالية، وبصراحة قدروا يحافظوا على نظافة الموقع بشكل مستمر.       
+
+      </p>
+      <div class="user">
+        <img src="../images/AAAA.jpg" alt="">
+        <div>
+          <h4>عبدالله</h4>
+          <span>الرئيس التنفيذي </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- WhatsApp-Style Chatbot -->
+<div class="whatsapp-chatbot">
+  <div class="whatsapp-button" onclick="toggleChatbot()">
+    <i class="fab fa-whatsapp"></i>
+  </div>
+  <div class="whatsapp-window" id="whatsappWindow">
+    <div class="whatsapp-header">
+      BinWay Chat
+      <span onclick="toggleChatbot()" style="float:right;cursor:pointer;font-weight:bold;">✖</span>
+    </div>
+    <div class="whatsapp-messages" id="whatsappMessages"></div>
+    <div class="whatsapp-input">
+      <input type="text" id="whatsappInput" placeholder="اكتب رسالتك...">
+      <button onclick="sendWhatsappMessage()">➤</button>
+    </div>
+  </div>
+</div>
+
+<style>
+/* WhatsApp Chatbot Styles */
+.whatsapp-chatbot{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:1000;
+  font-family:Arial, sans-serif;
+}
+
+.whatsapp-button{
+  background:#25D366;
+  color:white;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  font-size:28px;
+}
+
+.whatsapp-window{
+  display:none;
+  width:300px;
+  max-height:400px;
+  background:white;
+  border-radius:10px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.3);
+  overflow:hidden;
+  margin-bottom:10px;
+  flex-direction:column;
+}
+
+.whatsapp-header{
+  background:#075E54;
+  color:white;
+  padding:10px;
+  font-weight:bold;
+  text-align:left;
+}
+
+.whatsapp-messages{
+  height:250px;
+  padding:10px;
+  overflow-y:auto;
+  background:#ECE5DD;
+  display:flex;
+  flex-direction:column;
+}
+
+.whatsapp-messages p{
+  margin:5px 0;
+  padding:8px 12px;
+  border-radius:15px;
+  max-width:80%;
+}
+
+.user-msg{
+  background:#DCF8C6;
+  align-self:flex-end;
+}
+
+.bot-msg{
+  background:white;
+  align-self:flex-start;
+}
+
+.whatsapp-input{
+  display:flex;
+  border-top:1px solid #ccc;
+}
+
+.whatsapp-input input{
+  flex:1;
+  padding:8px;
+  border:none;
+  outline:none;
+  font-size:14px;
+}
+
+.whatsapp-input button{
+  background:#25D366;
+  border:none;
+  color:white;
+  padding:0 15px;
+  cursor:pointer;
+  font-size:16px;
+}
+</style>
+
+<script>
+function toggleChatbot(){
+  const windowEl = document.getElementById("whatsappWindow");
+  windowEl.style.display = (windowEl.style.display === "flex") ? "none" : "flex";
+  windowEl.style.flexDirection = "column";
+}
+
+function handleKeyWhatsapp(e){
+  if(e.key === "Enter"){
+    sendWhatsappMessage();
+  }
+}
+
+document.getElementById("whatsappInput").addEventListener("keypress", handleKeyWhatsapp);
+
+function sendWhatsappMessage(){
+  const input = document.getElementById("whatsappInput");
+  const msg = input.value.trim();
+  if(msg==="") return;
+
+  const messages = document.getElementById("whatsappMessages");
+
+  const userMsg = document.createElement("p");
+  userMsg.className = "user-msg";
+  userMsg.textContent = msg;
+  messages.appendChild(userMsg);
+
+  input.value="";
+
+  // Simple bot reply
+  const botMsg = document.createElement("p");
+  botMsg.className = "bot-msg";
+
+  if(msg.toLowerCase().includes("مصنع") || msg.includes("recycling")){
+    botMsg.textContent = "يمكنك عرض قائمة المصانع والخريطة من صفحة Factories.";
+    } else if(msg.toLowerCase().includes("خدماتكم") || msg.includes("service")){
+    botMsg.textContent = "نحن نقدم خدمات جمع  النفايات من المنازل والشركات والمصانع واذا كنت تريد معرفة المزيد من خدماتنا اذهب الي صقحة service.";
+    } else if(msg.toLowerCase().includes("نبذه عننا") || msg.includes("About Us")){
+    botMsg.textContent =  "يمكنك معرفة نبذة مختصرة عن الشركة من صفحة About Us";
+    } else if(msg.toLowerCase().includes("تقديم طلب") || msg.includes("Order")){
+    botMsg.textContent = "اذا كنت تريد تقديم طلب اذهب الي صفحةOrder";
+    } else if(msg.toLowerCase().includes("سير الشاحنات") || msg.includes("Track Shipment")){
+    botMsg.textContent = "يمكنك معرفة سير الشاحنه المتوجهه لك من خلال وضع رقم الشاحنه في نهاية صفحة Track Shipment";
+    } else if(msg.toLowerCase().includes("مشاهدة فيديو") || msg.includes("Videos")){
+    botMsg.textContent = "يمكنك مشاهده الفيديوهات عن خدمات الشركه ومن نحن في حال اذا كنت لا تريد القراءه وفرنا لك فييوهات من خلال صفحة Videos";
+    } else if(msg.toLowerCase().includes("عمل بلاغ") || msg.includes("Report")){
+    botMsg.textContent = "اذا كنت تريد عمل بلاغ عن امر معين تري انه غير مقبول من حلال صفحة Report";
+    } else if(msg.toLowerCase().includes("تسجيل الدخول") || msg.includes("Login")){
+    botMsg.textContent = "يلزم عمل تسجيل دخول باستخدام بريدك الالكتوني للحفاظ علي سلامة بياناتك";
+    } else {
+    botMsg.textContent = "شكراً لتواصلك! سنتواصل معك قريباً.";
+    }
+
+  messages.appendChild(botMsg);
+  messages.scrollTop = messages.scrollHeight;
+}
+   
+
+
+function toggleSearch(){
+  const input = document.getElementById("searchInput");
+  input.classList.toggle("active");
+  if(input.classList.contains("active")){
+    input.focus();
+  }
+}
+
+// البحث مع التمرير التلقائي
+document.getElementById("searchInput").addEventListener("input", function(){
+    const query = this.value.toLowerCase();
+
+    // إزالة أي تمييز سابق
+    document.querySelectorAll(".highlight").forEach(el=>{
+        el.outerHTML = el.innerHTML;
+    });
+
+    if(query === "") return;
+
+    // البحث في كل نصوص الصفحة داخل body
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let firstFound = null;
+
+    while(walker.nextNode()){
+        const node = walker.currentNode;
+        if(node.parentNode.tagName === "SCRIPT" || node.parentNode.tagName === "STYLE") continue;
+
+        const text = node.nodeValue;
+        const index = text.toLowerCase().indexOf(query);
+        if(index >= 0){
+            const span = document.createElement("span");
+            span.className = "highlight";
+
+            const before = text.slice(0,index);
+            const match = text.slice(index,index+query.length);
+            const after = text.slice(index+query.length);
+
+            span.textContent = match;
+
+            const fragment = document.createDocumentFragment();
+            if(before) fragment.appendChild(document.createTextNode(before));
+            fragment.appendChild(span);
+            if(after) fragment.appendChild(document.createTextNode(after));
+
+            node.parentNode.replaceChild(fragment,node);
+
+            // حفظ أول نتيجة للتمرير
+            if(!firstFound){
+                firstFound = span;
+            }
+        }
+    }
+
+    // تمرير تلقائي لأول نتيجة
+    if(firstFound){
+        firstFound.scrollIntoView({behavior: "smooth", block: "center"});
+    }
+});
+
+
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'en',
+    includedLanguages: 'ar,en,fr',
+    autoDisplay: false
+  }, 'google_translate_element');
+}
+</script>
+
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script>
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'en',
+    autoDisplay: false
+  }, 'google_translate_element');
+}
+
+function changeLang(lang){
+  const interval = setInterval(()=>{
+    const select = document.querySelector(".goog-te-combo");
+    if(select){
+      select.value = lang;
+      select.dispatchEvent(new Event("change"));
+      clearInterval(interval);
+    }
+  }, 500);
+}
+</script>
+
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script>
+setInterval(function(){
+  const banner = document.querySelector(".goog-te-banner-frame");
+  if(banner){
+    banner.style.display = "none";
+  }
+
+  const body = document.body;
+  if(body.style.top){
+    body.style.top = "0px";
+  }
+}, 500);
+</script>
+     
+</script>
+
+ 
+</body>
+</html>

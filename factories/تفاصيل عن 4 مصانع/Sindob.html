@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>مصنع سندوب</title>
+
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background:#f4f6f8;
+}
+
+/* الهيدر */
+header{
+    background:#1d5837;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+/* الكونتينر */
+.container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:40px;
+    gap:30px;
+}
+
+/* النص */
+.text{
+    width:50%;
+}
+
+.text h2{
+    color:#047857;
+    margin-bottom:15px;
+}
+
+.text p{
+    line-height:1.8;
+    font-size:16px;
+}
+
+/* الصورة */
+.image{
+    width:50%;
+}
+
+.image img{
+    width:100%;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+/* زر رجوع */
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 15px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+    
+}
+
+.back-btn:hover{
+    background: #193675;
+}
+
+/* موبايل */
+@media (max-width:768px){
+    .container{
+        flex-direction:column;
+    }
+
+    .text, .image{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>مصنع تدوير القمامة بسندوب ♻</h2>
+</header>
+
+<div class="container">
+
+<div class="text">
+<h2>تفاصيل المصنع</h2>
+
+<p>
+يقع مصنع تدوير القمامة بسندوب في محافظة الدقهلية، ويُعد من أهم المصانع
+المتخصصة في معالجة المخلفات الصلبة. يعتمد المصنع على تقنيات حديثة
+لفرز النفايات وإعادة تدويرها بما يساهم في تقليل التلوث البيئي.
+</p>
+
+<p>
+يستقبل المصنع كميات كبيرة من النفايات يوميًا، حيث يتم فصل المواد القابلة
+لإعادة التدوير مثل البلاستيك والمعادن وإعادة استخدامها في الصناعات المختلفة.
+</p>
+
+<p>
+يساهم المصنع في توفير فرص عمل للشباب ودعم الاقتصاد المحلي،
+كما يساعد في الحفاظ على البيئة وتقليل التلوث.
+</p>
+
+<a href="../Factories.html" class="back-btn">⬅ رجوع</a>
+</div>
+
+<div class="image">
+<img src="../صور/898.jpg" alt="مصنع">
+</div>
+
+</div>
+
+</body>
+</html>

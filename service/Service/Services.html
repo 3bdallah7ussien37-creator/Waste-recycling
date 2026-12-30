@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>services</title>
+    <link rel="stylesheet" href="services.css">
+</head>
+<body>
+   
+    <!-- Navigation Bar -->
+
+  <nav class="navbar">
+    <div class="logo">
+    <span>♻</span>   BinWay
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="../././../index.html" data-key="home">Home</a></li>
+      <li><a href=".././../About us/About US.html" data-key="about">About Us</a></li>
+      <li><a href="../../service/Service/Services.html" data-key="services">Services</a></li>
+      <li><a href="../../order/order.html" data-key="order">Order</a></li>
+      <li><a href="../../Track Shipments/track.html" data-key="track">Track Shipment</a></li>
+      <li><a href="../../Videos/sam.html" data-key="videos">Videos</a></li>
+      <li><a href="../../Report/Reportبلاغ .html" data-key="report">Report</a></li>
+      <li><a href="../../factories/Factories.html" data-key="factories">factories</a></li>
+      <li><a href="../../login/login.html" data-key="login">Login</a></li>
+    </ul> 
+
+<div class="lang-switch">
+  <button onclick="setLang('en')">EN</button>
+  <button onclick="setLang('ar')">AR</button>
+</div>
+
+  </nav>
+    
+    <!-- ===== Services Section ===== -->
+    <section class="services">
+        <h1 data-key="title">Our Services</h1>
+        <p class="subtitle"data-key="subtitle">Providing smart solutions for waste management and recycling</p>
+
+        <div class="services-container">
+            <div class="service-box">
+                <h2 data-key="s1">Smart Waste Collection</h2>
+                <p data-key="s1p">A scheduled waste collection service using a smart system that ensures speed and efficiency</p>
+                <a href="../../order/order.html">
+                <img src="smart.jpeg" class="icon">
+                </a>
+            </div>
+
+            <div class="service-box">
+                <h2 data-key="s2">Waste Sorting</h2>
+                <p data-key="s2p">Waste is sorted by type to facilitate processing operations</p>
+                <a href="../../Videos/sam.html">
+                <img src="waste.jpeg" class="icon">
+                </a>
+            </div>
+
+            <div class="service-box">
+                <h2 data-key="s3">Review orders and monitor</h2>
+                <p data-key="s3p">Ability to monitor requests and generate reports on environmental impact</p>
+                <a href="../../Track Shipments/track.html">
+                <img src="Monitoring.jpeg" class="icon">
+                </a>
+            </div>
+                <div class="service-box">
+                <h2 data-key="s4">Transport to factories</h2>
+                <p data-key="s4p">Waste is transported to factories after collection, sorting, and reviewing customer requests, using large trucks specially equipped for this purpose.</p>
+                <a href="../../factories/Factories.html">
+                <img src="../Service/شاحنة 2.jpg" class="icon">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== How It Works Section ===== -->
+    <section class="how-it-works">
+        <h1 data-key="h1">How the platform works ?</h1>
+
+        <div class="steps-container">
+            <div class="step">
+                <span>1</span>
+                <h3 data-key="h2">Sign-up</h3>
+                <p data-key="h2p">Easily create an account on the platform</p>
+            </div>
+
+            <div class="step">
+                <span>2</span>
+                <h3 data-key="h3">Service Request</h3>
+                <p data-key="h3p">Defining waste categories and collection times</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== Why Choose Us Section ===== -->
+    <section class="why-us">
+        <h1 data-key="w1">Why Choose US?</h1>
+
+        <div class="features">
+            <div class="feature" data-key="f1">🌱 Eco-friendly</div>
+            <div class="feature" data-key="f2">⚡ Easy and fast</div>
+            <div class="feature" data-key="f3">📊 Clear Reporting</div>
+            <div class="feature" data-key="f4">🤝Community Support </div>
+        </div>
+    </section>
+
+<script>
+const translations = {
+  en: {
+    title: "Our Services",
+    subtitle: "Providing smart solutions for waste management and recycling",
+    s1: "Smart Waste Collection",
+    s1p: "A scheduled waste collection service using a smart system that ensures speed and efficiency",
+    s2: "Waste Sorting",
+    s2p: "Waste is sorted by type to facilitate processing operations",
+    s3: "Review orders and monitor",
+    s3p: "Ability to monitor requests and generate reports on environmental impact",
+    s4: "Transport to factories",
+    s4p: "Waste is transported to factories after collection, sorting, and reviewing customer requests using special trucks",
+    h1: "How the platform works?",
+    h2: "Sign-up",
+    h2p: "Easily create an account on the platform",
+    h3: "Service Request",
+    h3p: "Defining waste categories and collection times",
+    w1: "Why Choose Us?",
+    f1: "Eco-friendly",
+    f2: "Easy and fast",
+    f3: "Clear Reporting",
+    f4: "Community Support",
+    home: "Home",
+about: "About Us",
+services: "Services",
+order: "Order",
+track: "Track Shipment",
+videos: "Videos",
+report: "Report",
+factories: "Factories",
+login: "Login",
+  },
+
+  ar: {
+    title: "خدماتنا",
+    subtitle: "نقدم حلول ذكية لإدارة النفايات وإعادة التدوير",
+    s1: "جمع النفايات الذكي",
+    s1p: "خدمة جمع النفايات بجدول زمني باستخدام نظام ذكي يضمن السرعة والكفاءة",
+    s2: "فرز النفايات",
+    s2p: "يتم فرز النفايات حسب النوع لتسهيل عمليات المعالجة",
+    s3: "مراجعة الطلبات والمتابعة",
+    s3p: "إمكانية متابعة الطلبات وإصدار تقارير عن الأثر البيئي",
+    s4: "النقل إلى المصانع",
+    s4p: "يتم نقل النفايات إلى المصانع باستخدام شاحنات مجهزة بعد الجمع والفرز",
+    h1: "كيف تعمل المنصة؟",
+    h2: "إنشاء حساب",
+    h2p: "إنشاء حساب بسهولة على المنصة",
+    h3: "طلب الخدمة",
+    h3p: "تحديد نوع النفايات وموعد الجمع",
+    w1: "لماذا تختارنا؟",
+    f1: "صديق للبيئة",
+    f2: "سريع وسهل",
+    f3: "تقارير واضحة",
+    f4: "دعم المجتمع",
+    home: "الصفحة الرئيسية ",
+about: "من نحن",
+services: "الخدمات",
+order: "الطلبات",
+track: "تتبع الشحنات",
+videos: "الفيديوهات",
+report: "بلاغ",
+factories: "المصانع",
+login: "تسجيل الدخول",
+  }
+};
+
+function setLang(lang) {
+  document.querySelectorAll("[data-key]").forEach(el => {
+    let key = el.getAttribute("data-key");
+    if (translations[lang][key]) {
+      el.innerText = translations[lang][key];
+    }
+  });
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll(".lang-switch button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  document.querySelector(`.lang-switch button[onclick="setLang('${lang}')"]`)
+    .classList.add("active");
+}
+</script>
+
+</body>
+</html>
+
